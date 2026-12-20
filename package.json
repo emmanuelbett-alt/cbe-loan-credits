@@ -1,0 +1,17 @@
+// ==========================================
+// FILE 3: package.json
+// ==========================================
+{
+  "name": "cbe-loans-credit",
+  "version": "1.0.0",
+  "description": "CBE Loans Credit application for Ethiopia denominated in ETB with CbeBirr Plus integration.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "pg": "^8.11.3"
+  }
+}

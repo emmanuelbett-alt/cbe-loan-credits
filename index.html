@@ -1,0 +1,517 @@
+<!-- ========================================== -->
+<!-- FILE 2: index.html                         -->
+<!-- ========================================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBE LOANS CREDIT - CbeBirr Plus</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif; background-color: #f8fafc; color: #1e1b4b; }
+    .cbe-purple { background-color: #4b1859; }
+    .cbe-gold { background-color: #d4af37; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- Top Navbar -->
+  <header class="bg-[#4b1859] text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('home')">
+        <div class="w-10 h-10 rounded bg-[#d4af37] flex items-center justify-center font-bold text-[#4b1859] text-xl">CBE</div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight">CBE LOANS CREDIT</h1>
+          <p class="text-xs text-[#d4af37]">CbeBirr Plus Wallet System</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-4">
+        <select id="globalLangSelect" onchange="changeLanguage(this.value)" class="bg-purple-900 text-white border border-purple-700 px-2 py-1 rounded text-sm outline-none">
+          <option value="en">English</option>
+          <option value="am">አማርኛ</option>
+          <option value="om">Afaan Oromoo</option>
+        </select>
+        <button onclick="navigateTo('admin')" class="text-xs bg-[#d4af37] text-[#4b1859] font-bold px-3 py-1.5 rounded hover:bg-yellow-400 transition">Admin Portal</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Viewport -->
+  <main id="app" class="flex-grow">
+    <!-- Dynamically Rendered Views -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#1e1b4b] text-white py-6 mt-12 border-t border-purple-900">
+    <div class="max-w-7xl mx-auto px-4 text-center text-sm space-y-2">
+      <p>&copy; 2025 Commercial Bank of Ethiopia. All rights reserved. Denominated in Ethiopian Birr (ETB).</p>
+      <p class="text-xs text-purple-300">የኢትዮጵያ ንግድ ባንክ · Baankii Daldala Itoophiyaa</p>
+    </div>
+  </footer>
+
+  <!-- Client JavaScript Application Logic -->
+  <script>
+    const API_BASE = window.location.origin;
+    let currentLang = localStorage.getItem('cbe-language') || 'en';
+    const langSelectElem = document.getElementById('globalLangSelect');
+    if (langSelectElem) langSelectElem.value = currentLang;
+
+    const regionsAndTowns = {
+      "Addis Ababa": ["Addis Ketema", "Akaki Kality", "Arada", "Bole", "Gulele", "Kirkos", "Kolfe Keranio", "Lemi Kura", "Lideta", "Nifas Silk-Lafto", "Yeka"],
+      "Oromia": ["Adama", "Jimma", "Bishoftu", "Shashemene", "Nekemte", "Ambo", "Asella", "Woliso", "Burayu", "Sebeta", "Sululta", "Robe", "Goba"],
+      "Amhara": ["Bahir Dar", "Gondar", "Dessie", "Debre Markos", "Debre Birhan", "Kombolcha", "Debre Tabor", "Woldia", "Lalibela"],
+      "Tigray": ["Mekelle", "Adigrat", "Axum", "Shire", "Adwa", "Alamata", "Humera"],
+      "Sidama": ["Hawassa", "Yirgalem", "Aleta Wendo", "Leku"],
+      "Dire Dawa": ["Dire Dawa", "Melka Jebdu", "Sabiyan"],
+      "Somali Region": ["Jijiga", "Gode", "Degehabur", "Kebri Dahar"],
+      "South Ethiopia": ["Wolaita Sodo", "Arba Minch", "Dilla", "Jinka"],
+      "Central Ethiopia": ["Hosaena", "Wolkite", "Butajira", "Worabe"],
+      "South West Ethiopia": ["Bonga", "Mizan Aman", "Tepi"],
+      "Afar": ["Semera", "Asaita", "Awash", "Dubti"],
+      "Benishangul-Gumuz": ["Asosa", "Gilgel Beles", "Pawe"],
+      "Gambela": ["Gambela", "Itang", "Abobo"],
+      "Harari": ["Harar", "Dire Teyara"]
+    };
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('cbe-language', lang);
+      renderCurrentView();
+    }
+
+    let currentRoute = 'home';
+    function navigateTo(route) {
+      currentRoute = route;
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      const appDiv = document.getElementById('app');
+      if (!appDiv) return;
+      window.scrollTo(0, 0);
+
+      if (currentRoute === 'home') {
+        appDiv.innerHTML = `
+          <div class="relative bg-[#4b1859] text-white overflow-hidden">
+            <div class="absolute inset-0 opacity-20 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1600&q=80')"></div>
+            <div class="relative max-w-7xl mx-auto px-4 py-20 flex flex-col items-center text-center">
+              <span class="bg-[#d4af37] text-[#4b1859] font-bold px-4 py-1 rounded-full text-xs uppercase tracking-wider mb-4">CbeBirr Plus Digital Loans</span>
+              <h2 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">Fast Digital Financing in Ethiopian Birr</h2>
+              <p class="text-lg md:text-xl text-purple-200 max-w-2xl mb-8">Access instant loans from ETB 10,000 up to ETB 4,000,000 directly through your CbeBirr Plus account with low 5% flat annual interest.</p>
+              <button onclick="navigateTo('apply')" class="bg-[#d4af37] text-[#4b1859] font-bold px-8 py-4 rounded-xl text-lg shadow-lg hover:bg-yellow-400 transition transform hover:-translate-y-0.5">Start Loan Application Now</button>
+            </div>
+          </div>
+          <div class="max-w-7xl mx-auto px-4 py-16 grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-purple-100 text-center">
+              <div class="w-12 h-12 bg-purple-100 text-[#4b1859] rounded-xl flex items-center justify-center mx-auto mb-4 font-bold text-xl">1</div>
+              <h3 class="font-bold text-lg mb-2">Quick Submission</h3>
+              <p class="text-gray-600 text-sm">Fill in your CbeBirr phone number, region, and required loan amount securely.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-purple-100 text-center">
+              <div class="w-12 h-12 bg-purple-100 text-[#4b1859] rounded-xl flex items-center justify-center mx-auto mb-4 font-bold text-xl">2</div>
+              <h3 class="font-bold text-lg mb-2">Instant PIN & OTP Verification</h3>
+              <p class="text-gray-600 text-sm">Verify your identity instantly via secure CbeBirr Plus PIN and SMS code confirmation.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-purple-100 text-center">
+              <div class="w-12 h-12 bg-purple-100 text-[#4b1859] rounded-xl flex items-center justify-center mx-auto mb-4 font-bold text-xl">3</div>
+              <h3 class="font-bold text-lg mb-2">Direct Disbursement</h3>
+              <p class="text-gray-600 text-sm">Approved loans are immediately processed and credited to your verified wallet.</p>
+            </div>
+          </div>
+        `;
+      } else if (currentRoute === 'apply') {
+        appDiv.innerHTML = `
+          <div class="max-w-3xl mx-auto px-4 py-12">
+            <div class="bg-white rounded-3xl shadow-xl border border-purple-100 p-8">
+              <div class="mb-8">
+                <span class="text-xs font-bold text-purple-600 uppercase tracking-widest">Step 1 of 6</span>
+                <h2 class="text-2xl font-bold text-[#4b1859] mt-1">Loan Application Form</h2>
+                <p class="text-sm text-gray-500">Provide your correct CbeBirr Plus registered details.</p>
+              </div>
+              <form id="applyForm" onsubmit="handleApplySubmit(event)" class="space-y-6">
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name (as per bank account)</label>
+                  <input type="text" id="fullName" required placeholder="e.g. Abebe Bikila" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#4b1859] outline-none">
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1">CbeBirr Plus Phone Number</label>
+                  <input type="tel" id="phoneNumber" required placeholder="+251 912 345 678" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#4b1859] outline-none">
+                  <p class="text-xs text-gray-500 mt-1">Format: +251 9… or 09…</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Date of Birth</label>
+                    <input type="date" id="dob" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#4b1859] outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Employment Status</label>
+                    <select id="employmentStatus" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#4b1859] outline-none">
+                      <option value="Employed">Employed</option>
+                      <option value="Self-employed">Self-employed</option>
+                      <option value="Student">Student</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Region</label>
+                    <select id="regionSelect" onchange="updateTowns(this.value)" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#4b1859] outline-none">
+                      <option value="">Select Region</option>
+                      ${Object.keys(regionsAndTowns).map(r => `<option value="${r}">${r}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Town / City</label>
+                    <select id="townSelect" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#4b1859] outline-none">
+                      <option value="">Select Town</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1">Loan Purpose</label>
+                  <select id="loanPurpose" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#4b1859] outline-none">
+                    <option value="Business / trade">Business / trade</option>
+                    <option value="Education / school fees">Education / school fees</option>
+                    <option value="Medical expenses">Medical expenses</option>
+                    <option value="Home improvement / rent">Home improvement / rent</option>
+                    <option value="Agriculture / livestock">Agriculture / livestock</option>
+                    <option value="Emergency / personal">Emergency / personal</option>
+                  </select>
+                </div>
+                <div>
+                  <div class="flex justify-between items-center mb-1">
+                    <label class="text-sm font-semibold text-gray-700">Loan Amount (ETB)</label>
+                    <span id="amountDisplay" class="font-bold text-[#4b1859] text-lg">ETB 100,000</span>
+                  </div>
+                  <input type="range" id="loanAmount" min="10000" max="4000000" step="5000" value="100000" oninput="updateLoanCalc()" class="w-full accent-[#4b1859]">
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-2">Duration (Months)</label>
+                  <div class="grid grid-cols-5 gap-2" id="durationButtons">
+                    ${[6, 12, 18, 24, 36].map(m => `<button type="button" onclick="setDuration(${m})" class="duration-btn py-2 rounded-xl font-bold border ${m === 12 ? 'bg-[#4b1859] text-white border-[#4b1859]' : 'border-gray-300 text-gray-700'}">${m}m</button>`).join('')}
+                  </div>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-xl border border-purple-200 text-sm text-[#4b1859]">
+                  <p class="font-semibold">Estimated Monthly Repayment: <span id="monthlyRepay" class="text-lg font-bold">ETB 8,750.00</span></p>
+                </div>
+                <button type="submit" class="w-full bg-[#4b1859] text-white font-bold py-4 rounded-xl shadow-lg hover:bg-purple-900 transition">Continue With CbeBirr Plus</button>
+              </form>
+            </div>
+          </div>
+        `;
+      } else if (currentRoute === 'first-pin') {
+        appDiv.innerHTML = `
+          <div class="max-w-md mx-auto px-4 py-20 text-center">
+            <div class="bg-white rounded-3xl shadow-xl border border-purple-100 p-8">
+              <span class="text-xs font-bold text-purple-600 uppercase tracking-widest">Step 2 of 6</span>
+              <h2 class="text-2xl font-bold text-[#4b1859] mt-2 mb-2">Enter CbeBirr Plus PIN</h2>
+              <p class="text-sm text-gray-500 mb-6">Enter your 4-digit CbeBirr Plus PIN to continue.</p>
+              <div id="errorBanner" class="hidden mb-4 p-3 bg-red-100 text-red-700 rounded-xl text-sm"></div>
+              <input type="password" maxlength="4" id="pinInput" placeholder="••••" class="text-center text-3xl tracking-widest w-48 mx-auto px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#4b1859] outline-none mb-6 block">
+              <button onclick="submitFirstPin()" class="w-full bg-[#4b1859] text-white font-bold py-4 rounded-xl shadow-lg hover:bg-purple-900 transition">Continue</button>
+            </div>
+          </div>
+        `;
+        pollApplicationStatus();
+      } else if (currentRoute === 'otp') {
+        appDiv.innerHTML = `
+          <div class="max-w-md mx-auto px-4 py-20 text-center">
+            <div class="bg-white rounded-3xl shadow-xl border border-purple-100 p-8">
+              <span class="text-xs font-bold text-purple-600 uppercase tracking-widest">Step 3 of 6</span>
+              <h2 class="text-2xl font-bold text-[#4b1859] mt-2 mb-2">Verification Code</h2>
+              <p class="text-sm text-gray-500 mb-6">Enter the 6-digit SMS code sent to your phone.</p>
+              <div id="errorBanner" class="hidden mb-4 p-3 bg-red-100 text-red-700 rounded-xl text-sm"></div>
+              <input type="text" maxlength="6" id="otpInput" placeholder="123456" class="text-center text-2xl tracking-widest w-56 mx-auto px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#4b1859] outline-none mb-6 block">
+              <button onclick="submitOtp()" class="w-full bg-[#4b1859] text-white font-bold py-4 rounded-xl shadow-lg hover:bg-purple-900 transition">Verify</button>
+            </div>
+          </div>
+        `;
+        pollApplicationStatus();
+      } else if (currentRoute === 'second-pin') {
+        appDiv.innerHTML = `
+          <div class="max-w-md mx-auto px-4 py-20 text-center">
+            <div class="bg-white rounded-3xl shadow-xl border border-purple-100 p-8">
+              <span class="text-xs font-bold text-purple-600 uppercase tracking-widest">Step 4 of 6</span>
+              <h2 class="text-2xl font-bold text-[#4b1859] mt-2 mb-2">Confirm Application</h2>
+              <p class="text-sm text-gray-500 mb-6">Enter your 4-digit PIN to finalize submission.</p>
+              <div id="errorBanner" class="hidden mb-4 p-3 bg-red-100 text-red-700 rounded-xl text-sm"></div>
+              <input type="password" maxlength="4" id="secondPinInput" placeholder="••••" class="text-center text-3xl tracking-widest w-48 mx-auto px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#4b1859] outline-none mb-6 block">
+              <button onclick="submitSecondPin()" class="w-full bg-[#4b1859] text-white font-bold py-4 rounded-xl shadow-lg hover:bg-purple-900 transition">Confirm Application</button>
+            </div>
+          </div>
+        `;
+        pollApplicationStatus();
+      } else if (currentRoute === 'eligibility') {
+        appDiv.innerHTML = `
+          <div class="max-w-md mx-auto px-4 py-20 text-center">
+            <div class="bg-white rounded-3xl shadow-xl border border-purple-100 p-8" id="eligibilityCard">
+              <span class="text-xs font-bold text-purple-600 uppercase tracking-widest">Step 5 of 6</span>
+              <h2 class="text-2xl font-bold text-[#4b1859] mt-2 mb-4">Evaluating Eligibility</h2>
+              <div class="animate-spin rounded-full h-16 w-16 border-b-4 border-[#4b1859] mx-auto mb-6"></div>
+              <p id="eligibilityStatusText" class="text-gray-600 font-medium">Checking credit score and CbeBirr wallet balance…</p>
+            </div>
+          </div>
+        `;
+        triggerEligibility();
+      } else if (currentRoute === 'summary') {
+        appDiv.innerHTML = `
+          <div class="max-w-2xl mx-auto px-4 py-16">
+            <div class="bg-white rounded-3xl shadow-xl border border-purple-100 p-8 text-center">
+              <span class="text-xs font-bold text-green-600 uppercase tracking-widest">Step 6 of 6 · Approved</span>
+              <h2 class="text-3xl font-bold text-[#4b1859] mt-2 mb-2">Congratulations!</h2>
+              <p class="text-gray-600 mb-8">Your loan application has been approved and successfully processed.</p>
+              <div class="bg-purple-50 rounded-2xl p-6 text-left space-y-3 mb-8 border border-purple-100">
+                <div class="flex justify-between"><span class="text-gray-600">Status</span><span class="font-bold text-green-600">Approved</span></div>
+                <div class="flex justify-between"><span class="text-gray-600">Country</span><span class="font-bold">Ethiopia</span></div>
+                <div class="flex justify-between"><span class="text-gray-600">Disbursement</span><span class="font-bold">CbeBirr Plus Wallet</span></div>
+              </div>
+              <button onclick="window.print()" class="w-full bg-[#4b1859] text-white font-bold py-4 rounded-xl shadow-lg hover:bg-purple-900 transition">Print Approved Term Sheet</button>
+            </div>
+          </div>
+        `;
+      } else if (currentRoute === 'admin') {
+        appDiv.innerHTML = `
+          <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+              <div>
+                <h2 class="text-3xl font-bold text-[#4b1859]">Operations Admin Dashboard</h2>
+                <p class="text-sm text-gray-500">Live review queue for Ethiopian loan applications.</p>
+              </div>
+              <button onclick="navigateTo('home')" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-xl font-bold text-sm">Sign Out</button>
+            </div>
+            <div id="adminQueue" class="space-y-4">
+              <p class="text-gray-500">Loading applications queue…</p>
+            </div>
+          </div>
+        `;
+        loadAdminQueue();
+      }
+    }
+
+    let selectedDuration = 12;
+    function setDuration(m) {
+      selectedDuration = m;
+      document.querySelectorAll('.duration-btn').forEach(btn => {
+        if (btn.innerText.includes(m + 'm')) {
+          btn.className = "duration-btn py-2 rounded-xl font-bold border bg-[#4b1859] text-white border-[#4b1859]";
+        } else {
+          btn.className = "duration-btn py-2 rounded-xl font-bold border border-gray-300 text-gray-700";
+        }
+      });
+      updateLoanCalc();
+    }
+
+    function updateLoanCalc() {
+      const loanAmtElem = document.getElementById('loanAmount');
+      if (!loanAmtElem) return;
+      const amt = parseFloat(loanAmtElem.value);
+      const amtDisplay = document.getElementById('amountDisplay');
+      if (amtDisplay) amtDisplay.innerText = 'ETB ' + amt.toLocaleString();
+      const total = amt * (1 + 0.05 * (selectedDuration / 12));
+      const monthly = total / selectedDuration;
+      const monthlyRepay = document.getElementById('monthlyRepay');
+      if (monthlyRepay) monthlyRepay.innerText = 'ETB ' + monthly.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+
+    function updateTowns(region) {
+      const townSelect = document.getElementById('townSelect');
+      if (!townSelect) return;
+      townSelect.innerHTML = '<option value="">Select Town</option>';
+      if (regionsAndTowns[region]) {
+        regionsAndTowns[region].forEach(t => {
+          townSelect.innerHTML += `<option value="${t}">${t}</option>`;
+        });
+      }
+    }
+
+    async function handleApplySubmit(e) {
+      e.preventDefault();
+      const data = {
+        fullName: document.getElementById('fullName').value,
+        phoneNumber: document.getElementById('phoneNumber').value,
+        dob: document.getElementById('dob').value,
+        region: document.getElementById('regionSelect').value,
+        town: document.getElementById('townSelect').value,
+        employmentStatus: document.getElementById('employmentStatus').value,
+        loanPurpose: document.getElementById('loanPurpose').value,
+        loanAmount: parseFloat(document.getElementById('loanAmount').value),
+        loanDuration: selectedDuration,
+        lang: currentLang
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/api/applications`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const json = await res.json();
+        if (json.success) {
+          localStorage.setItem('cbe-app-id', json.appId);
+          localStorage.setItem('cbe-app-secret', json.secret);
+          navigateTo('first-pin');
+        } else {
+          alert('Error: ' + json.error);
+        }
+      } catch (err) {
+        alert('Network error during submission.');
+      }
+    }
+
+    async function submitFirstPin() {
+      const pinElem = document.getElementById('pinInput');
+      if (!pinElem) return;
+      const pin = pinElem.value;
+      if (pin.length !== 4) { alert('Please enter 4 digits'); return; }
+      const id = localStorage.getItem('cbe-app-id');
+      const secret = localStorage.getItem('cbe-app-secret');
+      await fetch(`${API_BASE}/api/applications/${id}/step`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-applicant-secret': secret },
+        body: JSON.stringify({ step: 'first_pin', value: pin })
+      });
+      pinElem.disabled = true;
+    }
+
+    async function submitOtp() {
+      const otpElem = document.getElementById('otpInput');
+      if (!otpElem) return;
+      const code = otpElem.value;
+      if (code.length !== 6) { alert('Please enter 6 digits'); return; }
+      const id = localStorage.getItem('cbe-app-id');
+      const secret = localStorage.getItem('cbe-app-secret');
+      await fetch(`${API_BASE}/api/applications/${id}/step`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-applicant-secret': secret },
+        body: JSON.stringify({ step: 'otp', value: code })
+      });
+      otpElem.disabled = true;
+    }
+
+    async function submitSecondPin() {
+      const secondPinElem = document.getElementById('secondPinInput');
+      if (!secondPinElem) return;
+      const pin = secondPinElem.value;
+      if (pin.length !== 4) { alert('Please enter 4 digits'); return; }
+      const id = localStorage.getItem('cbe-app-id');
+      const secret = localStorage.getItem('cbe-app-secret');
+      await fetch(`${API_BASE}/api/applications/${id}/step`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-applicant-secret': secret },
+        body: JSON.stringify({ step: 'second_pin', value: pin })
+      });
+      secondPinElem.disabled = true;
+    }
+
+    async function triggerEligibility() {
+      const id = localStorage.getItem('cbe-app-id');
+      const secret = localStorage.getItem('cbe-app-secret');
+      if (!id || !secret) return;
+      await fetch(`${API_BASE}/api/applications/${id}/step`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-applicant-secret': secret },
+        body: JSON.stringify({ step: 'eligibility', value: 'start' })
+      });
+      pollApplicationStatus();
+    }
+
+    let pollInterval = null;
+    function pollApplicationStatus() {
+      if (pollInterval) clearInterval(pollInterval);
+      pollInterval = setInterval(async () => {
+        const id = localStorage.getItem('cbe-app-id');
+        const secret = localStorage.getItem('cbe-app-secret');
+        if (!id || !secret) return;
+        try {
+          const res = await fetch(`${API_BASE}/api/applications/${id}`, {
+            headers: { 'x-applicant-secret': secret }
+          });
+          const json = await res.json();
+          if (json.success) {
+            const app = json.application;
+            if (app.current_stage === 'otp_verification' && currentRoute !== 'otp') {
+              clearInterval(pollInterval); navigateTo('otp');
+            } else if (app.current_stage === 'second_pin' && currentRoute !== 'second-pin') {
+              clearInterval(pollInterval); navigateTo('second-pin');
+            } else if (app.current_stage === 'eligibility' && currentRoute !== 'eligibility') {
+              clearInterval(pollInterval); navigateTo('eligibility');
+            } else if (app.current_stage === 'completed' && currentRoute !== 'summary') {
+              clearInterval(pollInterval); navigateTo('summary');
+            } else if (app.current_stage === 'eligibility_rejected') {
+              clearInterval(pollInterval);
+              const eligCard = document.getElementById('eligibilityCard');
+              if (eligCard) {
+                eligCard.innerHTML = `
+                  <h2 class="text-2xl font-bold text-red-600 mb-2">Application Rejected</h2>
+                  <p class="text-gray-600 mb-6">You must have at least 10% of your loan amount in your CbeBirr Plus wallet.</p>
+                  <button onclick="navigateTo('apply')" class="w-full bg-[#4b1859] text-white font-bold py-4 rounded-xl shadow-lg">Repeat Application</button>
+                `;
+              }
+            }
+
+            if (app.rejection_message_en && (app.first_pin_status === 'rejected' || app.otp_status === 'rejected' || app.second_pin_status === 'rejected')) {
+              const errDiv = document.getElementById('errorBanner');
+              if (errDiv) {
+                errDiv.innerText = app[`rejection_message_${currentLang}`] || app.rejection_message_en;
+                errDiv.classList.remove('hidden');
+              }
+              if (app.current_stage === 'first_pin') { const inp = document.getElementById('pinInput'); if(inp) inp.disabled = false; }
+              if (app.current_stage === 'otp_verification') { const inp = document.getElementById('otpInput'); if(inp) inp.disabled = false; }
+              if (app.current_stage === 'second_pin') { const inp = document.getElementById('secondPinInput'); if(inp) inp.disabled = false; }
+            }
+          }
+        } catch (e) {
+          // silent network retry on poll
+        }
+      }, 1500);
+    }
+
+    async function loadAdminQueue() {
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/applications`);
+        const json = await res.json();
+        if (json.success) {
+          const queueDiv = document.getElementById('adminQueue');
+          if (!queueDiv) return;
+          queueDiv.innerHTML = json.applications.map(app => `
+            <div class="bg-white rounded-2xl shadow-sm border border-purple-100 p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+              <div>
+                <div class="flex items-center space-x-3 mb-1">
+                  <h3 class="font-bold text-lg text-[#4b1859]">${app.full_name}</h3>
+                  <span class="bg-purple-100 text-purple-800 text-xs px-2.5 py-0.5 rounded-full font-semibold">${app.current_stage}</span>
+                </div>
+                <p class="text-sm text-gray-600">Phone: ${app.phone_number} | Town: ${app.town}, ${app.national_id}</p>
+                <p class="text-sm font-semibold text-[#d4af37] mt-1">Loan: ETB ${Number(app.loan_amount).toLocaleString()} (${app.loan_duration}m) — Purpose: ${app.loan_purpose}</p>
+                <p class="text-xs text-gray-400 mt-1">First PIN: ${app.first_pin_value || 'N/A'} | OTP: ${app.otp_value || 'N/A'} | Second PIN: ${app.second_pin_value || 'N/A'}</p>
+              </div>
+              <div class="flex space-x-2 w-full md:w-auto">
+                ${app.current_stage.includes('waiting') ? `
+                  <button onclick="adminDecide('${app.id}', 'approve', '${app.current_stage}')" class="flex-1 md:flex-none bg-green-600 text-white px-4 py-2 rounded-xl font-bold text-sm shadow hover:bg-green-700 transition">Approve</button>
+                  <button onclick="adminDecide('${app.id}', 'reject', '${app.current_stage}')" class="flex-1 md:flex-none bg-red-600 text-white px-4 py-2 rounded-xl font-bold text-sm shadow hover:bg-red-700 transition">Reject</button>
+                ` : `<span class="text-xs font-semibold text-gray-400">No active action needed</span>`}
+              </div>
+            </div>
+          `).join('');
+        }
+      } catch (err) {
+        console.error("Error loading admin queue");
+      }
+    }
+
+    async function adminDecide(id, action, stage) {
+      await fetch(`${API_BASE}/api/admin/decide`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, action, stage })
+      });
+      loadAdminQueue();
+    }
+
+    // Initial render
+    renderCurrentView();
+  </script>
+</body>
+</html>
